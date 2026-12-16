@@ -39,6 +39,9 @@
 
   .film { margin-bottom: 110px; }
   .film video { -webkit-user-drag: none; user-select: none; display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  /* a 16:9 film and its 9:16 cut side by side, same height (16/9 : 9/16 = 3.16 : 1) */
+  .film .pair { display: grid; grid-template-columns: 3.16fr 1fr; gap: 16px; }
+  .film .pair video.v { aspect-ratio: 9 / 16; }
   .film .meta { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: baseline; margin-top: 22px; }
   .film .n { color: var(--accent); font-size: 15px; font-weight: 700; }
   .film h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
@@ -67,6 +70,8 @@
     .film { margin-bottom: 72px; }
     .film .meta { grid-template-columns: 40px 1fr; }
     .film .meta span { grid-column: 2; }
+    .film .pair { grid-template-columns: 1fr; }
+    .film .pair video.v { width: 62%; margin: 0 auto; }
     .cols { grid-template-columns: 1fr; gap: 28px; margin-bottom: 80px; }
   }
 </style>
@@ -103,6 +108,32 @@
         <h2>Save point</h2>
         <span>Promo · 30 s</span>
         <p>Backtracking again: every session you log becomes a save, and when the game ends the moments are still there.</p>
+      </div>
+    </article>
+
+    <article class="film">
+      <div class="pair">
+        <video src="work/fridgeful.mp4?v=1" poster="work/fridgeful.jpg?v=1" controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>
+        <video class="v" src="work/fridgeful-vertical.mp4?v=1" poster="work/fridgeful-vertical.jpg?v=1" controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>
+      </div>
+      <div class="meta">
+        <div class="n">03</div>
+        <h2>Nothing to eat?</h2>
+        <span>Launch teaser · 10 s · 16:9 + 9:16</span>
+        <p>Fridgeful, a concept app: scan what's left in the fridge and it turns into tonight's dinner.</p>
+      </div>
+    </article>
+
+    <article class="film">
+      <div class="pair">
+        <video src="work/strayline.mp4?v=1" poster="work/strayline.jpg?v=1" controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>
+        <video class="v" src="work/strayline-vertical.mp4?v=1" poster="work/strayline-vertical.jpg?v=1" controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>
+      </div>
+      <div class="meta">
+        <div class="n">04</div>
+        <h2>Where did it go?</h2>
+        <span>Launch teaser · 10 s · 16:9 + 9:16</span>
+        <p>Strayline, a concept budgeting app: a month of receipts sorts itself, and the subscriptions you forgot show up.</p>
       </div>
     </article>
   </section>
