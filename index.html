@@ -36,7 +36,7 @@
   .label { display: flex; justify-content: space-between; color: var(--grey); font-size: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
 
   .film { margin-bottom: 110px; }
-  .film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .film video { -webkit-user-drag: none; user-select: none; display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
   .film .meta { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: baseline; margin-top: 22px; }
   .film .n { color: var(--accent); font-size: 15px; font-weight: 700; }
   .film h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
@@ -82,7 +82,7 @@
     <div class="label"><span>Selected work</span><span>2026</span></div>
 
     <article class="film">
-      <video src="work/two-fourteen.mp4" poster="work/two-fourteen.jpg" controls playsinline preload="metadata"></video>
+      <video src="work/two-fourteen.mp4" poster="work/two-fourteen.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>
       <div class="meta">
         <div class="n">01</div>
         <h2>2:14 AM</h2>
@@ -92,7 +92,7 @@
     </article>
 
     <article class="film">
-      <video src="work/save-point.mp4" poster="work/save-point.jpg" controls playsinline preload="metadata"></video>
+      <video src="work/save-point.mp4" poster="work/save-point.jpg" controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>
       <div class="meta">
         <div class="n">02</div>
         <h2>Save point</h2>
@@ -127,5 +127,12 @@
     <span>All music, sound and fonts licensed for commercial use, no credits needed.</span>
   </footer>
 </div>
+<script>
+  // No right-click "Save video as…" and no dragging the file out (a deterrent: a determined visitor can still save it).
+  document.querySelectorAll('video').forEach(v => {
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    v.addEventListener('dragstart', e => e.preventDefault());
+  });
+</script>
 </body>
 </html>
