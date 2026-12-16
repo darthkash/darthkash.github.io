@@ -9,54 +9,119 @@
 <meta property="og:image" content="work/two-fourteen.jpg">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #111110; --text: #EDEBE6; --grey: #8A877F; --line: #2A2926; --accent: #FF5A36; }
   body {
-    background: #F3F1EC;
-    color: #141414;
-    font: 18px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 960px; margin: 0 auto; padding: 72px 28px 96px; }
-  h1 { font-size: 18px; font-weight: 700; }
-  .intro { font-size: clamp(28px, 4.2vw, 44px); line-height: 1.15; letter-spacing: -.02em; max-width: 22ch; margin: 56px 0 72px; }
-  figure video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-  figcaption { display: flex; justify-content: space-between; gap: 24px; margin-top: 14px; font-size: 16px; }
-  figcaption span { color: #6E6C66; }
-  figure + figure { margin-top: 64px; }
-  .rows { margin-top: 96px; border-top: 1px solid #D6D3CB; }
-  .row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid #D6D3CB; }
-  .row dt { color: #6E6C66; }
-  a { color: inherit; text-underline-offset: 3px; }
-  footer { margin-top: 72px; font-size: 14px; color: #6E6C66; }
-  @media (max-width: 640px) {
-    main { padding-top: 40px; }
-    .intro { margin: 36px 0 48px; }
-    figcaption { flex-direction: column; gap: 2px; }
-    .row { grid-template-columns: 1fr; gap: 4px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  a { color: inherit; }
+
+  nav { display: flex; justify-content: space-between; align-items: baseline; padding: 32px 0; font-size: 15px; }
+  nav b { font-weight: 700; }
+  nav b i { color: var(--accent); font-style: normal; }
+  nav a { color: var(--grey); text-decoration: none; margin-left: 28px; }
+  nav a:hover { color: var(--text); }
+
+  .hero { padding: 120px 0 140px; }
+  .hero h1 { font-size: clamp(44px, 8.4vw, 116px); line-height: .98; font-weight: 700; letter-spacing: -.045em; max-width: 11ch; }
+  .hero p { color: var(--grey); font-size: clamp(18px, 1.7vw, 21px); max-width: 38ch; margin-top: 36px; }
+
+  .label { display: flex; justify-content: space-between; color: var(--grey); font-size: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+
+  .film { margin-bottom: 110px; }
+  .film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .film .meta { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: baseline; margin-top: 22px; }
+  .film .n { color: var(--accent); font-size: 15px; font-weight: 700; }
+  .film h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+  .film .meta p { grid-column: 2; color: var(--grey); max-width: 56ch; margin-top: 4px; }
+  .film .meta span { color: var(--grey); font-size: 15px; }
+
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 120px; }
+  .cols h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
+  .cols h3 i { color: var(--accent); font-style: normal; font-size: 15px; margin-right: 10px; }
+  .cols p { color: var(--grey); }
+
+  .contact { padding: 40px 0 120px; }
+  .contact p { color: var(--grey); margin-bottom: 16px; }
+  .contact a { font-size: clamp(30px, 5.6vw, 76px); font-weight: 700; letter-spacing: -.04em; text-decoration: none; line-height: 1.05; word-break: break-word; }
+  .contact a:hover { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--grey); font-size: 14px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 22px; }
+    nav a { display: none; }
+    .hero { padding: 64px 0 80px; }
+    .film { margin-bottom: 72px; }
+    .film .meta { grid-template-columns: 40px 1fr; }
+    .film .meta span { grid-column: 2; }
+    .cols { grid-template-columns: 1fr; gap: 28px; margin-bottom: 80px; }
   }
 </style>
 </head>
 <body>
-<main>
-  <h1>Alessandro</h1>
-  <p class="intro">I make motion graphics for apps: launch teasers, product promos and social ads.</p>
+<div class="wrap">
+  <nav>
+    <b>Alessandro<i>.</i></b>
+    <div><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+  </nav>
 
-  <figure>
-    <video src="work/two-fourteen.mp4" poster="work/two-fourteen.jpg" controls playsinline preload="metadata"></video>
-    <figcaption>2:14 AM — promo for Backtracking, a game-diary app <span>30 s · 2026</span></figcaption>
-  </figure>
+  <header class="hero">
+    <h1>Motion graphics for apps.</h1>
+    <p>Launch teasers, product promos and social ads, built from scratch around your product and one clear idea.</p>
+  </header>
 
-  <figure>
-    <video src="work/save-point.mp4" poster="work/save-point.jpg" controls playsinline preload="metadata"></video>
-    <figcaption>Save point — a second promo for Backtracking <span>30 s · 2026</span></figcaption>
-  </figure>
+  <section id="work">
+    <div class="label"><span>Selected work</span><span>2026</span></div>
 
-  <dl class="rows">
-    <div class="row"><dt>What</dt><dd>Teasers of 6–15 s, promos of 20–60 s, vertical cuts for TikTok, Reels and Shorts.</dd></div>
-    <div class="row"><dt>How</dt><dd>A short story first, then one still per scene for you to approve, then animation, music and sound.</dd></div>
-    <div class="row"><dt>Contact</dt><dd><a href="mailto:ale.anastasia315@gmail.com">ale.anastasia315@gmail.com</a></dd></div>
-  </dl>
+    <article class="film">
+      <video src="work/two-fourteen.mp4" poster="work/two-fourteen.jpg" controls playsinline preload="metadata"></video>
+      <div class="meta">
+        <div class="n">01</div>
+        <h2>2:14 AM</h2>
+        <span>Promo · 30 s</span>
+        <p>Backtracking, a game-diary app. The night you finish a game, the app saves the moment.</p>
+      </div>
+    </article>
 
-  <footer>Music, sound and fonts in every video are licensed for commercial use, no credits needed.</footer>
-</main>
+    <article class="film">
+      <video src="work/save-point.mp4" poster="work/save-point.jpg" controls playsinline preload="metadata"></video>
+      <div class="meta">
+        <div class="n">02</div>
+        <h2>Save point</h2>
+        <span>Promo · 30 s</span>
+        <p>Backtracking again: every session you log becomes a save, and when the game ends the moments are still there.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="services">
+    <div class="label"><span>Services</span><span>16:9 · 9:16 · 1:1</span></div>
+    <div class="cols">
+      <div><h3><i>A</i>Launch teasers</h3><p>6–15 s for launch day, Product Hunt and X.</p></div>
+      <div><h3><i>B</i>Product promos</h3><p>20–60 s for your site and YouTube, showing what the app really does.</p></div>
+      <div><h3><i>C</i>Social ads</h3><p>Vertical cuts for TikTok, Reels and Shorts, with captions.</p></div>
+    </div>
+    <div class="label"><span>Process</span><span>Three steps</span></div>
+    <div class="cols">
+      <div><h3><i>1</i>Story</h3><p>A few storylines for your product. You pick one, and every scene gets fixed to the second.</p></div>
+      <div><h3><i>2</i>Styleframes</h3><p>One still per scene in your colours and fonts, approved before anything moves.</p></div>
+      <div><h3><i>3</i>Motion and sound</h3><p>Animation, music and sound design, delivered in every format you need.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p>Have an app that deserves a better video?</p>
+    <a href="mailto:ale.anastasia315@gmail.com">ale.anastasia315@gmail.com</a>
+  </section>
+
+  <footer>
+    <span>© 2026 Alessandro</span>
+    <span>All music, sound and fonts licensed for commercial use, no credits needed.</span>
+  </footer>
+</div>
 </body>
 </html>
