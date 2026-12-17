@@ -61,6 +61,12 @@
   .contact a { font-size: clamp(30px, 5.6vw, 76px); font-weight: 700; letter-spacing: -.04em; text-decoration: none; line-height: 1.05; word-break: break-word; }
   .contact a:hover { color: var(--accent); }
 
+  .privacy { flex-basis: 100%; }
+  .privacy summary { cursor: pointer; list-style: none; display: inline; }
+  .privacy summary::-webkit-details-marker { display: none; }
+  .privacy summary:hover { color: var(--text); }
+  .privacy div { margin-top: 14px; max-width: 72ch; line-height: 1.6; }
+  .privacy div p + p { margin-top: 10px; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--grey); font-size: 14px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 
   @media (max-width: 760px) {
@@ -166,6 +172,14 @@
   <footer>
     <span>© 2026 Alessandro</span>
     <span>All music, sound and fonts licensed for commercial use, no credits needed.</span>
+    <details class="privacy">
+      <summary>Privacy</summary>
+      <div>
+        <p>This site is run by Alessandro Anastasia, reachable at ale.anastasia315@gmail.com. It uses no cookies, no analytics and no tracking of any kind, and it has no forms.</p>
+        <p>If you email me, I use your address and your message only to reply and to work with you. I don't share them with anyone, and you can ask me at any time to see or delete them.</p>
+        <p>The site is hosted on GitHub Pages by GitHub, Inc., which may log visitors' IP addresses to keep the service secure: see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</p>
+      </div>
+    </details>
   </footer>
 </div>
 <script>
